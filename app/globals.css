@@ -1,26 +1,566 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* =============================================================
+ * Editorial — default theme
+ * Library quietude. Serif body, sans chrome, terracotta accent.
+ * ============================================================= */
+:root,
+[data-theme="editorial"] {
+  --color-paper: oklch(98% 0.005 80);
+  --color-ink: oklch(20% 0.01 80);
+  --color-ink-muted: oklch(45% 0.01 80);
+  --color-ink-faint: oklch(70% 0.01 80);
+  --color-rule: oklch(88% 0.01 80);
+  --color-accent: oklch(48% 0.15 30);
+  --color-accent-soft: oklch(94% 0.04 30);
+  --color-surface: oklch(96% 0.005 80);
+  --color-surface-raised: oklch(99% 0.003 80);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: ui-serif, "Iowan Old Style", "Charter", Georgia, serif;
+  --font-serif: ui-serif, "Iowan Old Style", "Charter", Georgia, serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-body: var(--font-serif);
+  --font-chrome: var(--font-sans);
+
+  --prose-size: 1.0625rem;
+  --prose-leading: 1.75;
+  --radius: 8px;
+  --radius-pill: 9999px;
+  --rule-weight: 1px;
+  --shadow-card: none;
+  --letter-display: -0.015em;
+  --letter-eyebrow: 0.18em;
+  --eyebrow-transform: uppercase;
+  --section-rule: 1px solid var(--color-rule);
+
+  --duration-fast: 120ms;
+  --duration-normal: 240ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root,
+  [data-theme="editorial"] {
+    --color-paper: oklch(14% 0.005 80);
+    --color-ink: oklch(94% 0.005 80);
+    --color-ink-muted: oklch(68% 0.01 80);
+    --color-ink-faint: oklch(45% 0.01 80);
+    --color-rule: oklch(28% 0.01 80);
+    --color-accent: oklch(72% 0.13 30);
+    --color-accent-soft: oklch(28% 0.06 30);
+    --color-surface: oklch(17% 0.005 80);
+    --color-surface-raised: oklch(20% 0.005 80);
   }
 }
 
+/* =============================================================
+ * Swiss — disciplined grid, sans-only
+ * Pure white / pure black, single saturated red, generous space.
+ * ============================================================= */
+[data-theme="swiss"] {
+  --color-paper: #fafafa;
+  --color-ink: #0a0a0a;
+  --color-ink-muted: #525252;
+  --color-ink-faint: #a3a3a3;
+  --color-rule: #0a0a0a;
+  --color-accent: oklch(54% 0.24 25);
+  --color-accent-soft: oklch(94% 0.04 25);
+  --color-surface: #f4f4f4;
+  --color-surface-raised: #ffffff;
+
+  --font-display: var(--font-geist-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-geist-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: var(--font-geist-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-chrome: var(--font-geist-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --prose-size: 1rem;
+  --prose-leading: 1.6;
+  --radius: 0px;
+  --radius-pill: 0px;
+  --rule-weight: 1.5px;
+  --shadow-card: none;
+  --letter-display: -0.025em;
+  --letter-eyebrow: 0.22em;
+  --eyebrow-transform: uppercase;
+  --section-rule: 1.5px solid var(--color-ink);
+}
+
+/* =============================================================
+ * Brutalist — heavy, raw, square
+ * Hard borders, hard shadows, mono for headings, hot accents.
+ * ============================================================= */
+[data-theme="brutalist"] {
+  --color-paper: #f7f3ec;
+  --color-ink: #0c0c0c;
+  --color-ink-muted: #2a2a2a;
+  --color-ink-faint: #6b6b6b;
+  --color-rule: #0c0c0c;
+  --color-accent: oklch(58% 0.26 35);
+  --color-accent-soft: oklch(88% 0.18 95);
+  --color-surface: #ffffff;
+  --color-surface-raised: oklch(88% 0.18 95);
+
+  --font-display: var(--font-geist-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: var(--font-geist-sans), system-ui, sans-serif;
+  --font-body: var(--font-geist-sans), system-ui, sans-serif;
+  --font-chrome: var(--font-geist-mono), ui-monospace, monospace;
+
+  --prose-size: 1.05rem;
+  --prose-leading: 1.6;
+  --radius: 0px;
+  --radius-pill: 0px;
+  --rule-weight: 3px;
+  --shadow-card: 6px 6px 0 var(--color-ink);
+  --letter-display: -0.01em;
+  --letter-eyebrow: 0.06em;
+  --eyebrow-transform: uppercase;
+  --section-rule: 3px solid var(--color-ink);
+}
+
+/* =============================================================
+ * Noir — dark luxury
+ * Deep navy, cream serif, gold accent. Never inverts.
+ * ============================================================= */
+[data-theme="noir"] {
+  --color-paper: oklch(13% 0.02 260);
+  --color-ink: oklch(92% 0.02 80);
+  --color-ink-muted: oklch(72% 0.02 80);
+  --color-ink-faint: oklch(48% 0.02 80);
+  --color-rule: oklch(28% 0.02 260);
+  --color-accent: oklch(78% 0.13 80);
+  --color-accent-soft: oklch(22% 0.06 80);
+  --color-surface: oklch(17% 0.02 260);
+  --color-surface-raised: oklch(20% 0.02 260);
+
+  --font-display: ui-serif, "Charter", "Iowan Old Style", Georgia, serif;
+  --font-serif: ui-serif, "Charter", "Iowan Old Style", Georgia, serif;
+  --font-body: ui-serif, "Charter", "Iowan Old Style", Georgia, serif;
+  --font-chrome: var(--font-geist-sans), system-ui, sans-serif;
+
+  --prose-size: 1.1rem;
+  --prose-leading: 1.8;
+  --radius: 4px;
+  --radius-pill: 9999px;
+  --rule-weight: 1px;
+  --shadow-card: 0 1px 0 oklch(35% 0.04 80 / 0.4);
+  --letter-display: 0.005em;
+  --letter-eyebrow: 0.32em;
+  --eyebrow-transform: uppercase;
+  --section-rule: 1px solid oklch(35% 0.04 80 / 0.5);
+}
+
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-ink-faint: var(--color-ink-faint);
+  --color-rule: var(--color-rule);
+  --color-accent: var(--color-accent);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+/* =============================================================
+ * Base
+ * ============================================================= */
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-chrome);
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+mark {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  padding: 0 0.1em;
+  border-radius: 2px;
+}
+
+[data-theme="brutalist"] body,
+[data-theme="brutalist"] {
+  background-image:
+    linear-gradient(transparent calc(100% - 1px), oklch(82% 0.04 80 / 0.4) 100%);
+  background-size: 100% 1.6rem;
+}
+
+[data-theme="noir"] body {
+  background:
+    radial-gradient(ellipse at top, oklch(18% 0.04 260) 0%, var(--color-paper) 60%);
+}
+
+/* =============================================================
+ * Typography — display heads
+ * ============================================================= */
+.font-serif,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: var(--letter-display);
+}
+
+[data-theme="brutalist"] h1,
+[data-theme="brutalist"] h2,
+[data-theme="brutalist"] .font-display {
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+[data-theme="swiss"] h1,
+[data-theme="swiss"] h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+[data-theme="noir"] h1 {
+  font-weight: 500;
+}
+
+/* =============================================================
+ * Prose
+ * ============================================================= */
+.prose {
+  font-family: var(--font-body);
+  font-size: var(--prose-size);
+  line-height: var(--prose-leading);
+  color: var(--color-ink);
+  max-width: 68ch;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: var(--font-display);
+  letter-spacing: var(--letter-display);
+  color: var(--color-ink);
+  margin-top: 2.5em;
+  margin-bottom: 0.6em;
+  line-height: 1.2;
+}
+
+.prose h1 {
+  font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.75rem);
+  font-weight: 600;
+  margin-top: 0;
+}
+
+.prose h2 {
+  font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem);
+  font-weight: 600;
+  border-bottom: var(--section-rule);
+  padding-bottom: 0.3em;
+}
+
+[data-theme="brutalist"] .prose h2 {
+  text-transform: uppercase;
+}
+
+.prose h3 {
+  font-size: clamp(1.25rem, 0.9rem + 0.6vw, 1.5rem);
+  font-weight: 600;
+}
+
+.prose p,
+.prose li {
+  margin-bottom: 1em;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.5em;
+  margin-bottom: 1em;
+}
+
+.prose ul { list-style: square; }
+.prose ol { list-style: decimal; }
+
+[data-theme="brutalist"] .prose ul {
+  list-style: none;
+  padding-left: 1em;
+}
+[data-theme="brutalist"] .prose ul li::before {
+  content: "▸ ";
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+}
+
+.prose a {
+  color: var(--color-accent);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size var(--duration-normal) var(--ease-out);
+}
+
+.prose a:hover,
+.prose a:focus-visible {
+  background-size: 100% 1px;
+}
+
+[data-theme="brutalist"] .prose a {
+  background: var(--color-accent-soft);
+  padding: 0 0.2em;
+  border-bottom: 2px solid var(--color-accent);
+}
+
+[data-theme="brutalist"] .prose a:hover {
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
+.prose blockquote {
+  border-left: 3px solid var(--color-accent);
+  padding-left: 1.25em;
+  font-style: italic;
+  color: var(--color-ink-muted);
+  margin: 1.5em 0;
+}
+
+[data-theme="brutalist"] .prose blockquote {
+  border-left-width: 6px;
+  font-style: normal;
+  background: var(--color-surface);
+  padding: 0.8em 1.25em;
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 0.15em 0.4em;
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+}
+
+.prose pre {
+  border: var(--rule-weight) solid var(--color-rule);
+  border-radius: var(--radius);
+  padding: 1.25em;
+  overflow-x: auto;
+  background: var(--color-surface) !important;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 1.5em 0;
+  box-shadow: var(--shadow-card);
+}
+
+.prose pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-family: var(--font-chrome);
+  font-size: 0.95em;
+}
+
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 0.6em 0.9em;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.prose th {
+  font-weight: 600;
+  background: var(--color-surface);
+}
+
+[data-theme="brutalist"] .prose table {
+  border: 3px solid var(--color-ink);
+}
+[data-theme="brutalist"] .prose th {
+  text-transform: uppercase;
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.prose hr {
+  border: none;
+  border-top: var(--section-rule);
+  margin: 2.5em 0;
+}
+
+.prose .heading-anchor {
+  color: inherit;
+  background: none;
+}
+
+/* =============================================================
+ * Wikilinks
+ * ============================================================= */
+.wikilink {
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--color-accent);
+  transition: background var(--duration-fast) var(--ease-out);
+}
+.wikilink:hover {
+  background: var(--color-accent-soft);
+}
+.wikilink--missing {
+  color: var(--color-ink-faint);
+  border-bottom-style: dotted;
+  border-bottom-color: var(--color-ink-faint);
+  cursor: help;
+}
+
+[data-theme="brutalist"] .wikilink {
+  background: var(--color-accent-soft);
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  padding: 0 0.2em;
+}
+
+/* =============================================================
+ * Callouts
+ * ============================================================= */
+.callout {
+  border-left: 4px solid var(--color-accent);
+  background: var(--color-surface);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1em 1.2em;
+  margin: 1.5em 0;
+  box-shadow: var(--shadow-card);
+}
+.callout > .callout-title {
+  font-family: var(--font-chrome);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: var(--letter-eyebrow);
+  text-transform: var(--eyebrow-transform);
+  color: var(--color-accent);
+  margin: 0 0 0.4em 0;
+}
+.callout > p:not(.callout-title) {
+  margin: 0.4em 0;
+  font-style: normal;
+  color: var(--color-ink);
+}
+.callout--warning,
+.callout--caution,
+.callout--danger {
+  border-left-color: oklch(60% 0.18 50);
+}
+.callout--warning > .callout-title,
+.callout--caution > .callout-title,
+.callout--danger > .callout-title {
+  color: oklch(55% 0.18 50);
+}
+.callout--tip,
+.callout--success {
+  border-left-color: oklch(55% 0.13 160);
+}
+.callout--tip > .callout-title,
+.callout--success > .callout-title {
+  color: oklch(50% 0.13 160);
+}
+.callout--info,
+.callout--note {
+  border-left-color: oklch(55% 0.13 230);
+}
+.callout--info > .callout-title,
+.callout--note > .callout-title {
+  color: oklch(50% 0.13 230);
+}
+
+[data-theme="brutalist"] .callout {
+  border: 3px solid var(--color-ink);
+  border-left-width: 8px;
+  border-radius: 0;
+}
+[data-theme="noir"] .callout {
+  background: oklch(18% 0.02 260);
+}
+
+/* =============================================================
+ * Mermaid placeholder
+ * ============================================================= */
+pre.mermaid {
+  border: 1px dashed var(--color-rule);
+  background: var(--color-surface);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+  padding: 1.5em;
+}
+
+/* =============================================================
+ * Shiki dual theme — only auto-invert in editorial dark
+ * ============================================================= */
+.prose pre code .line {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root .prose pre,
+  :root .prose pre code,
+  :root .prose pre code span,
+  [data-theme="editorial"] .prose pre,
+  [data-theme="editorial"] .prose pre code,
+  [data-theme="editorial"] .prose pre code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+}
+[data-theme="noir"] .prose pre,
+[data-theme="noir"] .prose pre code,
+[data-theme="noir"] .prose pre code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+/* =============================================================
+ * Per-theme chrome touches
+ * ============================================================= */
+[data-theme="brutalist"] header,
+[data-theme="brutalist"] footer {
+  border-color: var(--color-ink) !important;
+  border-width: 3px !important;
+}
+
+[data-theme="brutalist"] header {
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
+[data-theme="brutalist"] header .theme-switcher {
+  background: var(--color-paper);
+}
+
+[data-theme="swiss"] header {
+  border-bottom-width: 1.5px !important;
+}
+
+[data-theme="noir"] header {
+  border-bottom-color: oklch(35% 0.04 80 / 0.4) !important;
+}
+
+[data-theme="noir"] .theme-switcher {
+  border-color: oklch(35% 0.04 80 / 0.5) !important;
 }
